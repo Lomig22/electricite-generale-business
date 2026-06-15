@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Électricité Générale Business — Installation Électrique & Solaire · Mbour · Dakar · Sénégal</title>
+<meta name="description" content="Entreprise d'électricité générale au Sénégal. Installation monophasée, triphasée, énergie solaire, vidéosurveillance et plans électriques. Mbour & Dakar Banlieue. Conformité SENELEC.">
+
+<!-- ===== GOOGLE FONTS ===== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap');
+
+/* ===== TOKENS & RESET ===== */
+:root{
+  --circuit:#030A1A;   /* fond principal — bleu nuit technique */
+  --voltage:#FFD600;   /* accent signature — jaune haute tension */
+  --watt:#F5F5F5;      /* texte principal */
+  --panel:#0D1929;     /* sections alternées */
+  --wire:#4A6080;      /* texte secondaire */
+  --phase:#FFF176;     /* hover states */
+  --maxw:1200px;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+  background-color:var(--circuit);
+  color:var(--watt);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+
+/* ===== CIRCUIT SVG (fixed background) ===== */
+.circuit-bg{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.05;
+}
+
+/* Tous les blocs de contenu au-dessus du SVG */
+header,main,footer,.urgency{position:relative;z-index:1}
+
+/* ===== UTILS ===== */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:var(--voltage);
+  text-transform:uppercase;
+  letter-spacing:0.2em;
+  margin-bottom:18px;
+  display:block;
+}
+.section{padding:100px 0;position:relative}
+.section.panel{background-color:var(--panel)}
+.section.circuit{background-color:var(--circuit)}
+.h-title{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  color:var(--watt);
+  line-height:1.02;
+  font-size:clamp(34px,5vw,56px);
+  text-transform:none;
+}
+.section-sub{
+  font-weight:300;
+  color:var(--wire);
+  max-width:560px;
+  margin-top:18px;
+  font-size:16px;
+}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal-img{opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal-img.revealed{opacity:1;transform:scale(1)}
+
+/* ===== URGENCY BANNER ===== */
+.urgency{
+  background-color:var(--voltage);
+  color:var(--circuit);
+  height:36px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:13px;text-align:center;
+  padding:0 12px;
+  position:relative;z-index:60;
+}
+.urgency a{font-weight:700;text-decoration:underline}
+
+/* ===== HEADER ===== */
+.site-header{
+  position:fixed;
+  top:36px;left:0;right:0;
+  z-index:50;
+  transition:background-color .3s var(--ease),backdrop-filter .3s var(--ease),border-color .3s var(--ease);
+  border-bottom:1px solid rgba(255,214,0,0.12);
+}
+.site-header.scrolled{
+  background-color:rgba(3,10,26,0.85);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom-color:rgba(255,214,0,0.3);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;max-width:var(--maxw);margin:0 auto;
+}
+.logo{line-height:1.05}
+.logo .l1{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--watt);text-transform:uppercase;font-size:16px;letter-spacing:0.02em}
+.logo .l2{font-family:'Rajdhani',sans-serif;font-weight:500;color:var(--voltage);text-transform:uppercase;font-size:16px;letter-spacing:0.02em}
+.logo .l3{font-family:'IBM Plex Sans',sans-serif;font-weight:300;color:var(--wire);font-size:11px;letter-spacing:0.2em;text-transform:uppercase}
+
+.nav{display:flex;align-items:center;gap:28px}
+.nav-links{display:flex;gap:26px}
+.nav-links a{
+  font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:0.15em;
+  color:var(--wire);transition:color .2s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--voltage)}
+
+.cta-group{display:flex;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:3px;transition:all .2s var(--ease);white-space:nowrap;
+}
+.btn-solid{
+  background-color:var(--voltage);color:var(--circuit);
+  font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;
+  padding:9px 16px;
+}
+.btn-solid:hover{background-color:var(--phase)}
+.btn-ghost{
+  background:transparent;border:1px solid var(--voltage);color:var(--voltage);
+  font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;
+  padding:9px 16px;
+}
+.btn-ghost:hover{background-color:rgba(255,214,0,0.1)}
+
+/* Hamburger */
+.burger{display:none;flex-direction:column;gap:5px;padding:6px;z-index:55}
+.burger span{display:block;width:26px;height:2px;background-color:var(--voltage);transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-overlay{
+  position:fixed;inset:0;background-color:var(--circuit);z-index:48;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s var(--ease);
+}
+.mobile-overlay.open{opacity:1;visibility:visible}
+.mobile-overlay a{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;
+  color:var(--watt);letter-spacing:0.05em;
+}
+.mobile-overlay a:hover{color:var(--voltage)}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;min-height:700px;position:relative;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background-color:var(--panel)}
+.hero-overlay{position:absolute;inset:0;background-color:var(--circuit);opacity:0.7;z-index:1}
+.hero-content{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+.hero h1{
+  font-family:'Rajdhani',sans-serif;font-weight:700;line-height:0.92;color:var(--watt);
+  margin:8px 0 22px;
+}
+.hero h1 .line1{display:block;font-size:clamp(30px,5vw,52px);font-weight:500}
+.hero h1 .line2{display:block;font-size:clamp(72px,13vw,160px);letter-spacing:-0.01em}
+.hero h1 .line3{display:block;font-size:clamp(28px,4.5vw,52px);font-weight:500;color:var(--voltage)}
+.hero-specs{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--wire);
+  letter-spacing:0.1em;margin-bottom:18px;
+}
+.hero-subtitle{font-weight:300;color:var(--wire);max-width:500px;font-size:16px;margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-hero-solid{
+  background-color:var(--voltage);color:var(--circuit);
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;
+  padding:14px 36px;border-radius:3px;transition:background-color .2s var(--ease);
+}
+.btn-hero-solid:hover{background-color:var(--phase)}
+.btn-hero-ghost{
+  background:transparent;border:1px solid var(--watt);color:var(--watt);
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;
+  padding:14px 36px;border-radius:3px;transition:background-color .2s var(--ease);
+}
+.btn-hero-ghost:hover{background-color:rgba(255,255,255,0.08)}
+.scroll-ind{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;align-items:center;gap:10px;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--wire);letter-spacing:0.2em;
+}
+.scroll-line{height:1px;background-color:var(--voltage);animation:extend 1.6s var(--ease) infinite alternate}
+@keyframes extend{from{width:0}to{width:40px}}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:14px 24px;text-align:center;border-right:1px solid rgba(255,214,0,0.15)}
+.stat:last-child{border-right:none}
+.stat-val{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--voltage);font-size:clamp(38px,5vw,56px);line-height:1}
+.stat-label{font-weight:400;color:var(--wire);text-transform:uppercase;font-size:11px;letter-spacing:0.15em;margin-top:8px}
+.stat-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--wire);margin-top:4px;letter-spacing:0.08em}
+
+/* ===== SERVICES ===== */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.card{
+  position:relative;background-color:var(--panel);border-radius:4px;overflow:hidden;
+  border:1px solid rgba(255,214,0,0.08);border-top:2px solid var(--voltage);
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease);
+}
+.card:hover{
+  border-color:var(--voltage);
+  box-shadow:0 0 0 1px rgba(255,214,0,0.3);
+  transform:translateY(-3px);
+}
+.card-img-wrap{position:relative;height:180px;overflow:hidden;background-color:var(--panel)}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(0.8);transition:filter .3s var(--ease)}
+.card-img-overlay{position:absolute;inset:0;background-color:var(--circuit);opacity:0;transition:opacity .3s var(--ease)}
+.card:hover .card-img-overlay{opacity:0.5}
+.card-num{
+  position:absolute;top:8px;right:14px;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:48px;color:var(--voltage);opacity:0.2;
+}
+.card-body{padding:22px}
+.card-title{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--watt);font-size:20px;margin-bottom:8px}
+.card-specs{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--voltage);margin-bottom:12px;letter-spacing:0.05em}
+.card-desc{font-weight:300;color:var(--wire);font-size:13px;line-height:1.65}
+
+/* ===== SOLAIRE ===== */
+.solar-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.solar-img{width:100%;height:420px;object-fit:cover;border-radius:4px;background-color:var(--panel)}
+.solar-adv{margin:28px 0}
+.solar-adv li{display:flex;gap:12px;margin-bottom:16px;font-size:14px;color:var(--watt);font-weight:300}
+.solar-adv .bullet{font-family:'IBM Plex Mono',monospace;color:var(--voltage);flex-shrink:0}
+.solar-adv strong{font-weight:500;color:var(--watt)}
+table.solar-table{width:100%;border-collapse:collapse;background-color:var(--circuit);border:1px solid rgba(255,214,0,0.15);border-radius:4px;overflow:hidden;margin-bottom:28px}
+.solar-table th,.solar-table td{font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:left;padding:11px 14px;border:1px solid rgba(255,214,0,0.15)}
+.solar-table th{color:var(--voltage);text-transform:uppercase;letter-spacing:0.05em;font-weight:400}
+.solar-table td{color:var(--wire)}
+.btn-block{
+  display:inline-flex;align-items:center;justify-content:center;
+  background-color:var(--voltage);color:var(--circuit);
+  font-family:'Rajdhani',sans-serif;font-weight:700;text-transform:uppercase;font-size:16px;
+  padding:13px 28px;border-radius:3px;transition:background-color .2s var(--ease);
+}
+.btn-block:hover{background-color:var(--phase)}
+
+/* ===== GALLERY ===== */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:3px;margin-top:48px}
+.gallery-item{position:relative;overflow:hidden;background-color:var(--panel)}
+.gallery-item:first-child{grid-row:1/3}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-overlay{
+  position:absolute;inset:0;background-color:var(--circuit);opacity:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;
+  transition:opacity .3s var(--ease);
+}
+.gallery-item:hover .gallery-overlay{opacity:0.75}
+.gallery-overlay .g-type{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--voltage);font-size:20px;text-transform:uppercase}
+.gallery-overlay .g-loc{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--watt);margin-top:6px;letter-spacing:0.1em}
+.gallery-cta{margin-top:34px;text-align:center}
+.gallery-cta a{font-weight:500;color:var(--voltage);font-size:15px}
+.gallery-cta a:hover{color:var(--phase)}
+
+/* ===== ZONES ===== */
+.zones-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.zone-card{background-color:var(--circuit);border-top:2px solid var(--voltage);border-radius:4px;padding:30px;border:1px solid rgba(255,214,0,0.08);border-top:2px solid var(--voltage)}
+.zone-badge{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--voltage);font-size:40px;line-height:1;text-transform:uppercase}
+.zone-region{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--wire);letter-spacing:0.1em;margin:6px 0 16px}
+.zone-addr{color:var(--watt);font-weight:400;font-size:15px;margin-bottom:14px}
+.zone-areas{color:var(--wire);font-weight:300;font-size:14px;line-height:1.9}
+.zone-note{font-style:italic;color:var(--wire);font-size:14px;margin-top:28px;text-align:center;max-width:680px;margin-left:auto;margin-right:auto}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:55% 45%;gap:48px;align-items:center;margin-top:8px}
+.about-text p{font-weight:300;color:var(--wire);line-height:1.8;margin-bottom:18px;font-size:15px}
+.about-img{width:100%;height:460px;object-fit:cover;border-radius:4px;background-color:var(--panel)}
+.about-certs{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px}
+.about-certs span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--voltage)}
+
+/* ===== TÉMOIGNAGES ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.testi-card{
+  background-color:var(--circuit);border-radius:4px;border-left:2px solid var(--voltage);
+  box-shadow:0 4px 24px rgba(0,0,0,0.3);padding:26px;
+}
+.testi-stars{font-family:'IBM Plex Mono',monospace;color:var(--voltage);letter-spacing:2px;margin-bottom:14px}
+.testi-text{font-weight:300;font-style:italic;color:rgba(245,245,245,0.85);font-size:14px;line-height:1.7}
+.testi-sep{height:1px;background-color:rgba(255,214,0,0.2);margin:18px 0}
+.testi-author{font-weight:500;color:var(--wire);font-size:11px;text-transform:uppercase;letter-spacing:0.08em}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.contact-left{background-color:rgba(255,214,0,0.04);border:1px solid rgba(255,214,0,0.15);border-radius:4px;padding:32px}
+.btn-insta-big{
+  display:block;width:100%;text-align:center;background-color:var(--voltage);color:var(--circuit);
+  border-radius:3px;padding:18px;transition:background-color .2s var(--ease);
+}
+.btn-insta-big:hover{background-color:var(--phase)}
+.btn-insta-big .bi-1{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;display:block}
+.btn-insta-big .bi-2{font-weight:400;font-size:13px;display:block;margin-top:2px}
+.or-sep{font-family:'IBM Plex Mono',monospace;color:var(--wire);text-align:center;margin:16px 0;font-size:13px}
+.btn-wa{
+  display:block;width:100%;text-align:center;background:transparent;border:1px solid var(--voltage);color:var(--voltage);
+  border-radius:3px;padding:14px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;
+  transition:background-color .2s var(--ease);
+}
+.btn-wa:hover{background-color:rgba(255,214,0,0.1)}
+.contact-info{margin-top:26px;display:flex;flex-direction:column;gap:11px}
+.contact-info li{color:var(--wire);font-size:14px;font-weight:300}
+
+.contact-form .field{margin-bottom:20px}
+.contact-form label{display:block;font-weight:500;font-size:11px;color:var(--wire);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:7px}
+.contact-form input,.contact-form select,.contact-form textarea{
+  width:100%;background:transparent;color:var(--watt);
+  border:none;border-bottom:1px solid rgba(255,214,0,0.25);border-radius:0;
+  padding:12px 0;font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:300;
+  transition:border-color .2s var(--ease);
+}
+.contact-form textarea{resize:vertical;min-height:90px}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--wire)}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-bottom-color:var(--voltage)}
+.contact-form select{color:var(--watt)}
+.contact-form select option{background-color:var(--circuit);color:var(--watt)}
+.btn-submit{
+  width:100%;background-color:var(--voltage);color:var(--circuit);
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;
+  padding:15px;border-radius:3px;transition:background-color .2s var(--ease);margin-top:8px;
+}
+.btn-submit:hover{background-color:var(--phase)}
+
+/* ===== FOOTER ===== */
+.footer{background-color:var(--panel);border-top:1px solid rgba(255,214,0,0.2);padding:54px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.footer-logo .fl1{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--watt);font-size:20px;text-transform:uppercase}
+.footer-logo .fl2{font-family:'IBM Plex Sans',sans-serif;font-weight:300;color:var(--wire);font-size:13px;letter-spacing:0.2em;text-transform:uppercase}
+.footer-logo .fl3{font-family:'IBM Plex Mono',monospace;color:var(--voltage);font-size:11px;margin-top:10px;letter-spacing:0.1em}
+.footer-nav{display:flex;flex-direction:column;gap:9px}
+.footer-nav a{color:var(--wire);font-size:14px}
+.footer-nav a:hover{color:var(--voltage)}
+.footer-right{text-align:right}
+.footer-right a.insta{color:var(--voltage);font-weight:400;display:inline-flex;align-items:center;gap:8px}
+.footer-right .copy{color:var(--wire);font-size:13px;margin-top:12px}
+.footer-sep{height:1px;background-color:rgba(255,214,0,0.15);margin:34px 0 18px}
+.footer-credit{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--wire);text-align:center;letter-spacing:0.05em}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:980px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .about-img{height:340px}
+}
+@media(max-width:768px){
+  .nav-links,.cta-group{display:none}
+  .burger{display:flex}
+  .section{padding:70px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid rgba(255,214,0,0.15)}
+  .stat:nth-child(2n){border-right:none}
+  .services-grid{grid-template-columns:1fr}
+  .solar-grid{grid-template-columns:1fr;gap:32px}
+  .solar-img{height:300px}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item{height:200px}
+  .gallery-item:first-child{grid-row:auto}
+  .zones-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;text-align:left}
+  .footer-right{text-align:left}
+}
+
+/* ===== REDUCED MOTION ===== */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.reveal-img{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== CIRCUIT SVG BACKGROUND ===== -->
+<svg class="circuit-bg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 800" aria-hidden="true">
+  <g fill="none" stroke="var(--voltage)" stroke-width="0.6">
+    <!-- lignes horizontales irrégulières -->
+    <path d="M0 60 H340 V180 H760 V120 H1200"/>
+    <path d="M0 220 H180 V340 H520 V260 H900 V380 H1200"/>
+    <path d="M0 430 H260 V520 H640 V440 H1000 V560 H1200"/>
+    <path d="M0 640 H420 V720 H820 V650 H1200"/>
+    <!-- lignes verticales irrégulières -->
+    <path d="M120 0 V160 H340"/>
+    <path d="M460 800 V600 H300"/>
+    <path d="M700 0 V90 H560 V300"/>
+    <path d="M980 800 V640 H1100 V300"/>
+    <path d="M860 0 V210 H1040"/>
+    <path d="M240 800 V470"/>
+    <!-- symboles résistance (segments perpendiculaires courts) -->
+    <path d="M520 260 l10 -8 l16 16 l16 -16 l16 16 l10 -8"/>
+    <path d="M640 440 l10 -8 l16 16 l16 -16 l16 16 l10 -8"/>
+    <!-- condensateur (2 barres) -->
+    <path d="M900 380 v-14 M912 380 v-14"/>
+    <path d="M300 520 h-14 M300 532 h-14"/>
+  </g>
+  <g fill="var(--voltage)" fill-opacity="0.08">
+    <!-- nœuds aux intersections -->
+    <circle cx="340" cy="60" r="2"/><circle cx="760" cy="180" r="2"/>
+    <circle cx="180" cy="220" r="2"/><circle cx="520" cy="340" r="2"/>
+    <circle cx="900" cy="260" r="2"/><circle cx="260" cy="430" r="2"/>
+    <circle cx="640" cy="520" r="2"/><circle cx="1000" cy="440" r="2"/>
+    <circle cx="420" cy="640" r="2"/><circle cx="820" cy="720" r="2"/>
+    <circle cx="120" cy="160" r="2"/><circle cx="700" cy="90" r="2"/>
+    <circle cx="560" cy="300" r="2"/><circle cx="1040" cy="210" r="2"/>
+    <circle cx="980" cy="640" r="2"/>
+  </g>
+</svg>
+
+<!-- ===== URGENCY BANNER ===== -->
+<div class="urgency">⚡ Intervention rapide · Mbour &amp; Dakar · Devis gratuit · <a href="https://www.instagram.com/electrcite_generale_business" target="_blank" rel="noopener" aria-label="Contacter sur Instagram">DM Instagram</a></div>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="#hero" class="logo" aria-label="Électricité Générale Business — accueil">
+      <span class="l1">Électricité</span><br>
+      <span class="l2">Générale</span><br>
+      <span class="l3">Business</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#solaire">Solaire</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="cta-group">
+        <a href="https://www.instagram.com/electrcite_generale_business" target="_blank" rel="noopener" class="btn btn-solid" aria-label="Nous contacter sur Instagram">📱 Nous contacter</a>
+        <a href="#contact" class="btn btn-ghost" aria-label="Demander un devis gratuit">Devis gratuit</a>
+      </div>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <a href="#services">Services</a>
+  <a href="#realisations">Réalisations</a>
+  <a href="#solaire">Solaire</a>
+  <a href="#zones">Zones</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1600&q=80" alt="Électricien professionnel travaillant sur un tableau électrique" loading="eager">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">// MBOUR · MALIKA DAKAR · SÉNÉGAL</span>
+    <h1>
+      <span class="line1">Votre installation</span>
+      <span class="line2">Électrique.</span>
+      <span class="line3">Entre de bonnes mains.</span>
+    </h1>
+    <p class="hero-specs">MONO · TRIPHASÉ · SOLAIRE · SÉCURITÉ · PLANS</p>
+    <p class="hero-subtitle">Installation électrique résidentielle et industrielle. Énergie solaire. Vidéosurveillance. Mbour et Dakar, Sénégal.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-hero-solid" aria-label="Demander un devis">⚡ Demander un devis</a>
+      <a href="#realisations" class="btn-hero-ghost" aria-label="Voir nos réalisations">Voir nos réalisations</a>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>SCROLL →</span><span class="scroll-line"></span></div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="section panel" style="padding:46px 0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="stat-val">500+</div><div class="stat-label">Chantiers réalisés</div></div>
+      <div class="stat reveal"><div class="stat-val">2</div><div class="stat-label">Zones couvertes</div><div class="stat-sub">MBOUR + DAKAR</div></div>
+      <div class="stat reveal"><div class="stat-val">10 ans</div><div class="stat-label">D'expérience</div></div>
+      <div class="stat reveal"><div class="stat-val">7j/7</div><div class="stat-label">Disponibilité</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section circuit" id="services">
+  <div class="wrap">
+    <span class="eyebrow reveal">// NOS SERVICES</span>
+    <h2 class="h-title reveal">Six expertises.<br>Une seule entreprise.</h2>
+    <p class="section-sub reveal">Du câblage monophasé aux installations solaires — nous couvrons l'ensemble de vos besoins électriques au Sénégal.</p>
+    <div class="services-grid">
+
+      <article class="card reveal">
+        <div class="card-img-wrap"><span class="card-num">01</span><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Tableau électrique résidentiel avec câbles organisés" loading="lazy"><div class="card-img-overlay"></div></div>
+        <div class="card-body">
+          <h3 class="card-title">Installation Monophasée</h3>
+          <p class="card-specs">230V · 50Hz · NF C 15-100</p>
+          <p class="card-desc">Villas, appartements, maisons individuelles. Tableau électrique, câblage complet, prises et éclairage. Conforme aux normes SENELEC et NF C 15-100.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img-wrap"><span class="card-num">02</span><img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=800&q=80" alt="Armoire électrique industrielle triphasée avec disjoncteurs" loading="lazy"><div class="card-img-overlay"></div></div>
+        <div class="card-body">
+          <h3 class="card-title">Installation Triphasée</h3>
+          <p class="card-specs">400V · 3 phases · Puissance sur devis</p>
+          <p class="card-desc">Commerces, ateliers, industries, immeubles. Armoires électriques, groupes électrogènes, câblage BT. Étude de puissance et dimensionnement inclus.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img-wrap"><span class="card-num">03</span><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Panneaux solaires photovoltaïques sous un ciel bleu" loading="lazy"><div class="card-img-overlay"></div></div>
+        <div class="card-body">
+          <h3 class="card-title">Énergie Solaire</h3>
+          <p class="card-specs">12V–48V · Onduleur hybride · Stock SENELEC</p>
+          <p class="card-desc">Autonomie face aux délestages. Systèmes photovoltaïques hybrides et hors-réseau. Installation et maintenance. Rentabilité calculée dès le devis.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img-wrap"><span class="card-num">04</span><img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=800&q=80" alt="Caméra de vidéosurveillance CCTV installée sur une façade" loading="lazy"><div class="card-img-overlay"></div></div>
+        <div class="card-body">
+          <h3 class="card-title">Vidéosurveillance</h3>
+          <p class="card-specs">HD 1080p · IP · WiFi · NVR</p>
+          <p class="card-desc">Caméras intérieures et extérieures. Systèmes IP et analogiques. Accès à distance sur smartphone. Installation résidentielle et commerciale.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img-wrap"><span class="card-num">05</span><img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=800&q=80" alt="Système d'alarme et de sécurité électrique" loading="lazy"><div class="card-img-overlay"></div></div>
+        <div class="card-body">
+          <h3 class="card-title">Sécurité Électrique</h3>
+          <p class="card-specs">Alarme · Détection · Protection</p>
+          <p class="card-desc">Systèmes d'alarme intrusion, détecteurs de fumée, protection différentielle. Mise aux normes sécurité. Conformité obligatoire bâtiments neufs.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-img-wrap"><span class="card-num">06</span><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="Ingénieur travaillant sur des plans électriques techniques" loading="lazy"><div class="card-img-overlay"></div></div>
+        <div class="card-body">
+          <h3 class="card-title">Architecture &amp; Plans Électriques</h3>
+          <p class="card-specs">CAO · Schémas unifilaires · Conformité</p>
+          <p class="card-desc">Études techniques, schémas électriques, plans de masse. Documents nécessaires pour permis de construire. Accompagnement jusqu'à la réception SENELEC.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLAIRE ===== -->
+<section class="section panel" id="solaire">
+  <div class="wrap">
+    <span class="eyebrow reveal">// ÉNERGIE SOLAIRE</span>
+    <h2 class="h-title reveal">Fini les délestages.<br>Passez au solaire.</h2>
+    <p class="section-sub reveal">Avec un système solaire bien dimensionné, vous gardez l'électricité même quand SENELEC coupe. Investissement rentabilisé en 3 à 5 ans.</p>
+    <div class="solar-grid">
+      <div class="reveal">
+        <ul class="solar-adv">
+          <li><span class="bullet">─</span><span><strong>Autonomie totale</strong> — Système hybride : solaire le jour, batterie la nuit.</span></li>
+          <li><span class="bullet">─</span><span><strong>Économies durables</strong> — Réduction de 60 à 90% de votre facture SENELEC.</span></li>
+          <li><span class="bullet">─</span><span><strong>Installation garantie</strong> — Matériel certifié, pose professionnelle, SAV inclus.</span></li>
+        </ul>
+        <table class="solar-table">
+          <thead><tr><th>Profil</th><th>Puissance</th><th>Batteries</th><th>Estimation</th></tr></thead>
+          <tbody>
+            <tr><td>Villa 4 pièces</td><td>3 kWc</td><td>200Ah</td><td>Sur devis</td></tr>
+            <tr><td>Commerce</td><td>5 kWc</td><td>400Ah</td><td>Sur devis</td></tr>
+            <tr><td>Industriel</td><td>10+ kWc</td><td>Sur étude</td><td>Sur devis</td></tr>
+          </tbody>
+        </table>
+        <a href="#contact" class="btn-block" aria-label="Calculer mon système solaire">Calculer mon système solaire →</a>
+      </div>
+      <img class="solar-img reveal-img" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Installation de panneaux solaires sous le soleil" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== RÉALISATIONS ===== -->
+<section class="section circuit" id="realisations">
+  <div class="wrap">
+    <span class="eyebrow reveal">// RÉALISATIONS</span>
+    <h2 class="h-title reveal">Nos chantiers<br>parlent pour nous.</h2>
+    <div class="gallery">
+      <div class="gallery-item reveal-img"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80" alt="Installation de tableau électrique résidentiel" loading="lazy"><div class="gallery-overlay"><span class="g-type">Tableau résidentiel</span><span class="g-loc">MBOUR</span></div></div>
+      <div class="gallery-item reveal-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Panneaux solaires sur le toit d'une villa" loading="lazy"><div class="gallery-overlay"><span class="g-type">Solaire villa</span><span class="g-loc">SALY</span></div></div>
+      <div class="gallery-item reveal-img"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="Câblage industriel professionnel" loading="lazy"><div class="gallery-overlay"><span class="g-type">Câblage industriel</span><span class="g-loc">DAKAR</span></div></div>
+      <div class="gallery-item reveal-img"><img src="https://images.unsplash.com/photo-1487875961445-47a00398c267?w=600&q=80" alt="Caméra de surveillance installée" loading="lazy"><div class="gallery-overlay"><span class="g-type">Vidéosurveillance</span><span class="g-loc">MALIKA</span></div></div>
+      <div class="gallery-item reveal-img"><img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=600&q=80" alt="Électricien au travail sur un chantier" loading="lazy"><div class="gallery-overlay"><span class="g-type">Chantier neuf</span><span class="g-loc">MBOUR</span></div></div>
+      <div class="gallery-item reveal-img"><img src="https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=600&q=80" alt="Schéma électrique et plans techniques" loading="lazy"><div class="gallery-overlay"><span class="g-type">Plans &amp; études</span><span class="g-loc">DAKAR</span></div></div>
+    </div>
+    <div class="gallery-cta reveal"><a href="https://www.instagram.com/electrcite_generale_business" target="_blank" rel="noopener">📸 Suivre nos chantiers sur Instagram →</a></div>
+  </div>
+</section>
+
+<!-- ===== ZONES ===== -->
+<section class="section panel" id="zones">
+  <div class="wrap">
+    <span class="eyebrow reveal">// ZONES D'INTERVENTION</span>
+    <h2 class="h-title reveal">Mbour. Dakar.<br>Et alentours.</h2>
+    <div class="zones-grid">
+      <div class="zone-card reveal">
+        <div class="zone-badge">MBOUR</div>
+        <div class="zone-region">RÉGION DE THIÈS · SÉNÉGAL</div>
+        <div class="zone-addr">Stade Caroline Faye, Mbour</div>
+        <div class="zone-areas">Mbour Centre · Saly · Somone · Ngaparou · Popenguine · Joal-Fadiouth · Warang · Nguerigne · Thiadiaye</div>
+      </div>
+      <div class="zone-card reveal">
+        <div class="zone-badge">DAKAR</div>
+        <div class="zone-region">BANLIEUE · SÉNÉGAL 12000</div>
+        <div class="zone-addr">Malika, Dakar Banlieue</div>
+        <div class="zone-areas">Malika · Keur Massar · Yeumbeul · Pikine · Thiaroye · Rufisque · Bargny · Diamaguène · Sangalkam</div>
+      </div>
+    </div>
+    <p class="zone-note reveal">Intervention possible hors zone sur devis. Contactez-nous pour vérifier la disponibilité.</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section circuit" id="apropos">
+  <div class="wrap">
+    <span class="eyebrow reveal">// À PROPOS</span>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2 class="h-title" style="margin-bottom:24px">L'électricité au<br>service du Sénégal.</h2>
+        <p>Électricité Générale Business est une entreprise sénégalaise spécialisée dans l'installation électrique résidentielle, commerciale et industrielle. Basés à Mbour et Dakar Banlieue, nous intervenons sur l'ensemble de la région de Dakar et de Thiès.</p>
+        <p>Du câblage monophasé d'une villa à l'installation triphasée d'un entrepôt, en passant par les systèmes solaires photovoltaïques — notre équipe qualifiée répond à tous vos besoins électriques avec sérieux et professionnalisme.</p>
+        <p>Chaque installation est réalisée dans le respect des normes en vigueur et accompagnée d'un schéma électrique conforme pour vos démarches SENELEC.</p>
+        <div class="about-certs">
+          <span>✓ Normes NF C 15-100</span>
+          <span>✓ Conformité SENELEC</span>
+          <span>✓ Garantie sur travaux</span>
+        </div>
+      </div>
+      <img class="about-img reveal-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Équipe de professionnels sur un chantier électrique" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== TÉMOIGNAGES ===== -->
+<section class="section panel" id="avis">
+  <div class="wrap">
+    <span class="eyebrow reveal">// AVIS CLIENTS</span>
+    <h2 class="h-title reveal">Ce que disent<br>nos clients.</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Installation complète de ma villa à Saly. Tableau électrique neuf, câblage refait de zéro. Travail propre et rapide. Le schéma SENELEC livré avec. Je recommande à tous mes voisins."</p>
+        <div class="testi-sep"></div>
+        <div class="testi-author">Ibrahima D., Saly · Installation villa monophasée</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"On a installé les panneaux solaires sur notre boutique à Mbour. Depuis, on ne subit plus les délestages. Rentable en moins de 4 ans selon leurs calculs. Équipe sérieuse et ponctuelle."</p>
+        <div class="testi-sep"></div>
+        <div class="testi-author">Fatou N., Mbour · Système solaire 3kWc</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Caméras de surveillance pour mon entrepôt à Malika. Installation en une journée, accès sur mon téléphone depuis Dakar. Prix correct et travail bien fait."</p>
+        <div class="testi-sep"></div>
+        <div class="testi-author">Moussa B., Malika Dakar · Vidéosurveillance 8 caméras</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section circuit" id="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">// CONTACT &amp; DEVIS</span>
+    <h2 class="h-title reveal">Parlons de<br>votre projet.</h2>
+    <p class="section-sub reveal">Devis gratuit · Étude technique offerte · Mbour &amp; Dakar</p>
+    <div class="contact-grid">
+
+      <div class="contact-left reveal">
+        <a href="https://www.instagram.com/electrcite_generale_business" target="_blank" rel="noopener" class="btn-insta-big" aria-label="Envoyer un message sur Instagram">
+          <span class="bi-1">📸 DM sur Instagram</span>
+          <span class="bi-2">@electrcite_generale_business</span>
+        </a>
+        <div class="or-sep">ou</div>
+        <a href="#" class="btn-wa" aria-label="Contacter sur WhatsApp">💬 WhatsApp</a>
+        <ul class="contact-info">
+          <li>📍 Mbour · Stade Caroline Faye</li>
+          <li>📍 Malika · Dakar Banlieue · 12000</li>
+          <li>⚡ Devis gratuit sur site</li>
+          <li>🕐 Lun–Sam 8h–18h · Urgences 7j/7</li>
+          <li>✓ Conformité SENELEC sur tous travaux</li>
+        </ul>
+      </div>
+
+      <form class="contact-form reveal" action="#" method="post">
+        <div class="field">
+          <label for="name">Prénom &amp; Nom</label>
+          <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
+        </div>
+        <div class="field">
+          <label for="phone">Téléphone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+221 ..." required>
+        </div>
+        <div class="field">
+          <label for="zone">Zone</label>
+          <select id="zone" name="zone">
+            <option>Mbour &amp; alentours</option>
+            <option>Dakar Banlieue (Malika, Keur Massar...)</option>
+            <option>Dakar Centre</option>
+            <option>Thiès</option>
+            <option>Autre région</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="type">Type de projet</label>
+          <select id="type" name="type">
+            <option>Installation monophasée</option>
+            <option>Installation triphasée</option>
+            <option>Système solaire</option>
+            <option>Vidéosurveillance</option>
+            <option>Sécurité électrique</option>
+            <option>Plan et étude technique</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="surface">Surface approximative</label>
+          <input type="text" id="surface" name="surface" placeholder="ex: 120m², villa 4 pièces">
+        </div>
+        <div class="field">
+          <label for="message">Description du projet</label>
+          <textarea id="message" name="message" placeholder="Décrivez votre projet..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer ma demande ⚡</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <div class="fl1">Électricité Générale</div>
+        <div class="fl2">Business</div>
+        <div class="fl3">MBOUR · MALIKA · SÉNÉGAL</div>
+      </div>
+      <nav class="footer-nav" aria-label="Navigation pied de page">
+        <a href="#services">Services</a>
+        <a href="#solaire">Énergie Solaire</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#zones">Zones d'intervention</a>
+        <a href="#contact">Contact &amp; Devis</a>
+      </nav>
+      <div class="footer-right">
+        <a href="https://www.instagram.com/electrcite_generale_business" target="_blank" rel="noopener" class="insta" aria-label="Suivre sur Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @electrcite_generale_business
+        </a>
+        <div class="copy">© 2026 Électricité Générale Business</div>
+      </div>
+    </div>
+    <div class="footer-sep"></div>
+    <div class="footer-credit">Site réalisé par Payment Flow</div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+'use strict';
+
+/* ===== HEADER SCROLL STATE ===== */
+function handleHeaderScroll(){
+  const header = document.getElementById('header');
+  if(window.scrollY > 70){ header.classList.add('scrolled'); }
+  else{ header.classList.remove('scrolled'); }
+}
+window.addEventListener('scroll', handleHeaderScroll, {passive:true});
+handleHeaderScroll();
+
+/* ===== MOBILE MENU ===== */
+function initMobileMenu(){
+  const burger = document.getElementById('burger');
+  const overlay = document.getElementById('mobileOverlay');
+  function toggle(){
+    const open = burger.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', toggle);
+  overlay.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      burger.classList.remove('open');
+      overlay.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    });
+  });
+}
+initMobileMenu();
+
+/* ===== SCROLL REVEAL ===== */
+function initReveal(){
+  const items = document.querySelectorAll('.reveal, .reveal-img');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('revealed'); });
+    return;
+  }
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry, i){
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const siblings = Array.prototype.slice.call(el.parentNode.children);
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = (Math.max(0, idx) * 0.08) + 's';
+        el.classList.add('revealed');
+        observer.unobserve(el);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  items.forEach(function(el){ observer.observe(el); });
+}
+initReveal();
+
+/* ===== SCROLLSPY ===== */
+function initScrollspy(){
+  const sections = ['services','solaire','realisations','contact']
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  const links = document.querySelectorAll('.nav-links a');
+  if(!('IntersectionObserver' in window)) return;
+  const spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        links.forEach(function(link){
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, {threshold:0.4});
+  sections.forEach(function(sec){ spy.observe(sec); });
+}
+initScrollspy();
+</script>
+
+</body>
+</html>
